@@ -41,19 +41,6 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   });
 }
 
-document.querySelector('#confirm').onclick = async () => {
-  const text = 'Cześć! Potwierdzam obecność na Waszym weselu 5 czerwca 2027 r. Do zobaczenia!';
-  if (navigator.share) {
-    try {
-      await navigator.share({text});
-      return;
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-    }
-  }
-  const reply = document.querySelector('#reply');
-  reply.hidden = false;
-  const message = reply.querySelector('textarea');
-  message.value = text;
-  message.select();
+document.querySelector('#confirm').onclick = () => {
+  document.querySelector('#reply').textContent = 'Potwierdzanie obecności będzie dostępne wkrótce. Twoja odpowiedź nie została wysłana.';
 };

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anna &amp; Yevhenii — Zaproszenie na wesele · 5 czerwca 2027</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="invitation.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="invitation.js?v=2"></script>
 </head>
 <body>
 <dialog id="welcome" aria-label="Zaproszenie na wesele">
@@ -78,12 +78,9 @@
   <section id="rsvp">
     <img class="leaves bottom" src="assets/eucalyptus.png" alt="">
     <h2>Potwierdzenie obecności</h2>
-    <p>Będzie nam bardzo miło, jeśli potwierdzicie swoją obecność do <strong>5 czerwca 2027&nbsp;r.</strong></p>
+    <p>Będzie nam bardzo miło, jeśli potwierdzicie swoją obecność do <strong>5&nbsp;czerwca 2027&nbsp;r.</strong></p>
     <button id="confirm">Potwierdź obecność</button>
-    <div id="reply" hidden>
-      <p>Skopiuj wiadomość i wyślij ją do nas w wybranym komunikatorze.</p>
-      <textarea aria-label="Treść potwierdzenia" rows="3" readonly></textarea>
-    </div>
+    <p id="reply" role="status"></p>
     <p class="signature">Do zobaczenia!</p>
     <p>Nie możemy się doczekać, żeby świętować z Wami ten dzień!</p>
   </section>

@@ -30,7 +30,7 @@ dialog::backdrop{background:transparent}
 .date{display:block;font:clamp(42px,4vw,65px)/1.2 Cormorant,serif}
 button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#506446;color:white;cursor:pointer;border:none;border-radius:40px;padding:15px 28px;font:500 18px/1.4 system-ui;margin-top:30px}
 button:hover{background:#394e35}
-a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #977234;outline-offset:5px}
+a:focus-visible,button:focus-visible{outline:3px solid #977234;outline-offset:5px}
 svg:not(.sprig){fill:none;stroke:currentColor;stroke-width:1.4}
 a{color:#475d3b;text-underline-offset:6px}
 section{padding:clamp(68px,8vw,130px) 6%}
@@ -60,8 +60,7 @@ figure a{display:block;margin-top:24px;cursor:zoom-in}
 figure img{display:block;width:100%;height:auto}
 #rsvp .bottom{width:min(24vw,380px)}
 #rsvp>*:not(img){position:relative}
-#reply{margin-top:22px}
-textarea{width:100%;font:inherit;padding:12px;background:#fcf8f0;color:inherit;border:1px solid var(--sage)}
+#reply:not(:empty){margin-top:22px}
 .signature{color:#516546;margin:60px auto 10px}
 h2,li,figure,#rsvp,.pin{transition:opacity .8s,transform .8s}
 .waiting:not(:focus-within){opacity:0;transform:translateY(20px)}
