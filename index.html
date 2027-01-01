@@ -5,17 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anna &amp; Yevhenii — Zaproszenie na wesele · 5 czerwca 2027</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="invitation.js"></script>
 </head>
 <body>
-<main>
-  <section class="cover" aria-labelledby="couple">
+<dialog id="welcome" aria-label="Zaproszenie na wesele">
+  <div class="cover">
     <img class="leaves top" src="assets/eucalyptus.png" alt="">
     <img class="leaves bottom" src="assets/eucalyptus.png" alt="">
     <div class="invitation">
       <div class="seal" aria-hidden="true">A<span>Y</span></div>
       <p class="label">Zaproszenie na wesele</p>
-      <h1 id="couple">Anna <span>&amp;</span> Yevhenii</h1>
-      <p class="intro">Z radością zapraszamy Was na nasze wesele</p>
+      <p class="names">Anna <span>&amp;</span> Yevhenii</p>
+      <p class="date">5 czerwca 2027</p>
+      <button autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        Otwórz zaproszenie
+      </button>
+    </div>
+  </div>
+</dialog>
+<main>
+  <section class="hero">
+    <img class="photo" src="assets/taras.jpg" alt="Akwarela przedstawiająca taras nad wodą">
+    <div class="details">
+      <h1 class="names" tabindex="-1">Anna <span>&amp;</span> Yevhenii</h1>
+      <p>Chcemy podzielić się z Wami jednym z najważniejszych dni w naszym życiu. Będzie kameralnie, ciepło i dokładnie tak, jak lubimy, w gronie najbliższych.</p>
       <svg class="sprig" viewBox="0 0 160 32" aria-hidden="true">
         <g id="twig" fill="currentColor">
           <path d="M80 20Q50 22 17 10" fill="none" stroke="currentColor"/>
@@ -24,24 +38,27 @@
         <use href="#twig" transform="translate(160) scale(-1 1)"/>
         <path fill="currentColor" d="M80 21Q70 12 80 1Q90 12 80 21"/>
       </svg>
-      <time datetime="2027-06-05T15:00">5 czerwca 2027</time>
-      <p class="label">Sobota <b>·</b> godz. 15:00</p>
+      <time class="date" datetime="2027-06-05T15:00:00+02:00">5 czerwca 2027</time>
+      <p class="label">Sobota · godz. 15:00</p>
+      <div id="countdown" role="timer" aria-label="Do rozpoczęcia wesela" hidden>
+        <span><b></b>dni</span><span><b></b>godz.</span><span><b></b>min</span><span><b></b>sek.</span>
+      </div>
+      <a href="#plan">Plan dnia ↓</a>
     </div>
-    <a class="scroll" href="#plan" aria-label="Przejdź do planu dnia">
-      <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 3v31m-10-10 10 10 10-10"/></svg>
-    </a>
   </section>
   <section id="plan">
     <h2>Plan dnia</h2>
     <ol>
-      <li><span>15:00</span>Ceremonia symboliczna</li>
-      <li><span>16:00</span>Obiad weselny</li>
-      <li><span>Wieczorem</span>Zabawa weselna</li>
+      <li><time>15:00</time><div><h3>Ceremonia symboliczna</h3>
+        <p>Chwila wzruszenia na tarasie nad wodą, w otoczeniu zieleni i dźwięków gitary.</p></div></li>
+      <li><time>16:00</time><div><h3>Obiad weselny</h3>
+        <p>Pyszne jedzenie, rozmowy przy wspólnym stole i spokojne świętowanie bez zbędnego pośpiechu.</p></div></li>
+      <li><time>19:00</time><div><h3>Swobodne świętowanie</h3>
+        <p>Muzyka, toasty, śmiech i luźna atmosfera do późnych godzin.</p></div></li>
     </ol>
     <a class="label" href="#miejsce">Miejsce uroczystości ↓</a>
   </section>
   <section id="miejsce">
-    <img class="leaves bottom" src="assets/eucalyptus.png" alt="">
     <svg class="pin" viewBox="0 0 80 88" aria-hidden="true">
       <ellipse cx="40" cy="76" rx="28" ry="6"/>
       <g><path d="M40 72Q13 42 13 31a27 27 0 0 1 54 0Q67 42 40 72Z"/>
@@ -57,7 +74,18 @@
              alt="Układ stołów na 20 osób. Po 9 miejsc przy każdym z dwóch bocznych stołów i 2 miejsca przy stole pod oknami.">
       </a>
     </figure>
+  </section>
+  <section id="rsvp">
+    <img class="leaves bottom" src="assets/eucalyptus.png" alt="">
+    <h2>Potwierdzenie obecności</h2>
+    <p>Będzie nam bardzo miło, jeśli potwierdzicie swoją obecność do <strong>5 czerwca 2027&nbsp;r.</strong></p>
+    <button id="confirm">Potwierdź obecność</button>
+    <div id="reply" hidden>
+      <p>Skopiuj wiadomość i wyślij ją do nas w wybranym komunikatorze.</p>
+      <textarea aria-label="Treść potwierdzenia" rows="3" readonly></textarea>
+    </div>
     <p class="signature">Do zobaczenia!</p>
+    <p>Nie możemy się doczekać, żeby świętować z Wami ten dzień!</p>
   </section>
 </main>
 </body>
