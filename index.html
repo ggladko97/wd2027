@@ -1,88 +1,133 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-type="place" data-motion>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Anna &amp; Yevhenii — Zaproszenie na wesele · 5 czerwca 2027</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="invitation.js?v=2"></script>
+  <meta name="description" content="Zapraszamy Was na nasze wesele 5 czerwca 2027 roku we Wrocławiu. Poznajcie plan dnia i miejsce uroczystości.">
+  <meta name="theme-color" content="#fcf8f0">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <meta name="site-kind" content="other">
+  <meta property="og:title" content="Anna &amp; Yevhenii · 5 czerwca 2027">
+  <meta property="og:description" content="Zapraszamy Was na nasze wesele we Wrocławiu.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ggladko97.github.io/wd2027/assets/taras.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ggladko97.github.io/wd2027/">
+  <link rel="icon" href="assets/ay.webp">
+  <link rel="preload" href="assets/fonts/allura.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script defer src="invitation.js?v=3"></script>
 </head>
 <body>
-<dialog id="welcome" aria-label="Zaproszenie na wesele">
+<dialog id="welcome" aria-label="Zaproszenie na wesele" aria-describedby="couple wedding-date">
   <div class="cover">
-    <img class="leaves top" src="assets/eucalyptus.png" alt="">
-    <img class="leaves bottom" src="assets/eucalyptus.png" alt="">
+    <img class="leaves top" src="assets/eucalyptus.webp" srcset="assets/eucalyptus-small.webp 400w, assets/eucalyptus.webp 800w" sizes="(max-width: 560px) 65vw, 37vw" width="800" height="800" alt="">
+    <img class="leaves bottom" src="assets/eucalyptus.webp" srcset="assets/eucalyptus-small.webp 400w, assets/eucalyptus.webp 800w" sizes="(max-width: 560px) 65vw, 37vw" width="800" height="800" alt="">
     <div class="invitation">
-      <div class="seal" aria-hidden="true">A<span>Y</span></div>
       <p class="label">Zaproszenie na wesele</p>
-      <p class="names">Anna <span>&amp;</span> Yevhenii</p>
-      <p class="date">5 czerwca 2027</p>
-      <button autofocus>
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-        Otwórz zaproszenie
+      <p class="names" id="couple">Anna <span>&amp;</span> Yevhenii</p>
+      <p class="date" id="wedding-date">5 czerwca 2027</p>
+      <button class="seal" type="button" aria-label="Otwórz zaproszenie" autofocus>
+        <img src="assets/ay.webp" width="300" height="300" alt="AY" fetchpriority="high">
       </button>
     </div>
   </div>
 </dialog>
 <main>
-  <section class="hero">
-    <img class="photo" src="assets/taras.jpg" alt="Akwarela przedstawiająca taras nad wodą">
-    <div class="details">
-      <h1 class="names" tabindex="-1">Anna <span>&amp;</span> Yevhenii</h1>
-      <p>Chcemy podzielić się z Wami jednym z najważniejszych dni w naszym życiu. Będzie kameralnie, ciepło i dokładnie tak, jak lubimy, w gronie najbliższych.</p>
-      <svg class="sprig" viewBox="0 0 160 32" aria-hidden="true">
-        <g id="twig" fill="currentColor">
-          <path d="M80 20Q50 22 17 10" fill="none" stroke="currentColor"/>
-          <path d="M23 12Q8 13 1 4Q16 3 23 12M39 16Q25 16 24 1Q36 4 39 16M52 18Q38 16 40 4Q50 5 52 18M67 20Q53 19 55 7Q65 7 67 20M34 15Q30 25 15 21Q22 12 34 15M50 18Q44 30 31 26Q37 17 50 18M65 20Q62 31 48 30Q53 20 65 20M79 20Q76 31 64 31Q68 20 79 20"/>
-        </g>
-        <use href="#twig" transform="translate(160) scale(-1 1)"/>
-        <path fill="currentColor" d="M80 21Q70 12 80 1Q90 12 80 21"/>
-      </svg>
-      <time class="date" datetime="2027-06-05T15:00:00+02:00">5 czerwca 2027</time>
-      <p class="label">Sobota · godz. 15:00</p>
-      <div id="countdown" role="timer" aria-label="Do rozpoczęcia wesela" hidden>
-        <span><b></b>dni</span><span><b></b>godz.</span><span><b></b>min</span><span><b></b>sek.</span>
+  <section class="hero" id="zaproszenie" data-enter>
+    <div class="hero-art" data-moment="picture-develops" data-moment-opts='{"duration":2000}'>
+      <img class="photo" src="assets/pierscionek.jpg" width="964" height="1280" fetchpriority="high"
+           alt="Nasze dłonie z pierścionkiem zaręczynowym o zachodzie słońca">
+    </div>
+    <div class="wrap">
+      <div class="details">
+        <h1 class="names" tabindex="-1">Anna <span>&amp;</span> Yevhenii</h1>
+        <div class="message">
+          <p>Chcemy podzielić się z&nbsp;Wami jednym z&nbsp;najważniejszych dni w&nbsp;naszym życiu.</p>
+          <p>Będzie kameralnie, ciepło i&nbsp;dokładnie tak, jak lubimy – w&nbsp;gronie najbliższych.</p>
+        </div>
+        <svg class="sprig" viewBox="0 0 118 48" aria-hidden="true">
+          <g id="branch">
+            <path d="M6 22Q53 49 110 6M28 31Q39 23 48 10M44 32Q55 29 60 17M67 28Q76 22 80 13M34 32Q48 33 58 42M60 30Q70 30 80 36M80 23Q92 20 101 23"/>
+            <path d="M30 30Q30 18 49 8Q46 20 30 30ZM49 31Q47 19 61 14Q60 24 49 31ZM69 27Q68 17 81 10Q80 21 69 27ZM88 19Q90 8 112 4Q103 15 88 19ZM35 32Q43 43 60 44Q53 34 35 32ZM60 30Q68 39 83 37Q74 29 60 30ZM80 23Q95 27 106 23Q93 18 80 23Z"/>
+            <ellipse cx="70" cy="8" rx="3" ry="5" transform="rotate(32 70 8)"/>
+            <path d="M56 27Q64 21 68 12"/>
+          </g>
+        </svg>
+        <time class="date" datetime="2027-06-05T15:00:00+02:00">5 czerwca 2027</time>
+        <p class="label">Sobota · godz. 15:00</p>
+        <div id="countdown" role="timer" aria-label="Do rozpoczęcia wesela" hidden>
+          <span><b></b>dni</span><span><b></b>godz.</span><span><b></b>min</span><span><b></b>sek.</span>
+        </div>
+        <a class="next label m-link" href="#plan">Plan dnia <span aria-hidden="true">↓</span></a>
       </div>
-      <a href="#plan">Plan dnia ↓</a>
     </div>
   </section>
   <section id="plan">
-    <h2>Plan dnia</h2>
-    <ol>
-      <li><time>15:00</time><div><h3>Ceremonia symboliczna</h3>
-        <p>Chwila wzruszenia na tarasie nad wodą, w otoczeniu zieleni i dźwięków gitary.</p></div></li>
-      <li><time>16:00</time><div><h3>Obiad weselny</h3>
-        <p>Pyszne jedzenie, rozmowy przy wspólnym stole i spokojne świętowanie bez zbędnego pośpiechu.</p></div></li>
-      <li><time>19:00</time><div><h3>Swobodne świętowanie</h3>
-        <p>Muzyka, toasty, śmiech i luźna atmosfera do późnych godzin.</p></div></li>
-    </ol>
-    <a class="label" href="#miejsce">Miejsce uroczystości ↓</a>
+    <div class="wrap">
+      <h2>Plan dnia</h2>
+      <ol>
+        <li>
+          <time>15:00</time>
+          <div>
+            <h3>Ceremonia</h3>
+            <p>Chwila wzruszenia na tarasie nad wodą, w&nbsp;otoczeniu zieleni.</p>
+          </div>
+        </li>
+        <li>
+          <time>16:00</time>
+          <div>
+            <h3>Kolacja</h3>
+            <p>Pyszne jedzenie, rozmowy przy wspólnym stole i&nbsp;spokojne świętowanie bez zbędnego pośpiechu.</p>
+          </div>
+          <img class="dish" src="assets/confit.webp" width="300" height="200" loading="lazy" alt="Kurczak confit">
+        </li>
+        <li>
+          <time>19:00</time>
+          <div>
+            <h3>Swobodne świętowanie</h3>
+            <p>Muzyka, toasty, śmiech i&nbsp;luźna atmosfera do późnych godzin.</p>
+          </div>
+        </li>
+      </ol>
+      <button class="confirm btn btn--primary" type="button" aria-describedby="plan-reply">Potwierdź obecność</button>
+      <p id="plan-reply" role="status"></p>
+      <a class="next label m-link" href="#miejsce">Miejsce uroczystości <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
   <section id="miejsce">
-    <svg class="pin" viewBox="0 0 80 88" aria-hidden="true">
-      <ellipse cx="40" cy="76" rx="28" ry="6"/>
-      <g><path d="M40 72Q13 42 13 31a27 27 0 0 1 54 0Q67 42 40 72Z"/>
-      <path d="M40 43 29 32C21 22 35 16 40 25C45 16 59 22 51 32Z"/></g>
-    </svg>
-    <h2>Miejsce uroczystości</h2>
-    <p>Restauracja Wratislavia<br>ul. Monopolowa 4g<br>51-501 Wrocław</p>
-    <p><a class="label" href="https://maps.app.goo.gl/KJonK58PkhErewHv7">Otwórz w Mapach Google</a></p>
-    <figure>
-      <figcaption class="label">Układ stołów</figcaption>
-      <a href="assets/plan-sali.png" aria-label="Powiększ plan sali">
-        <img src="assets/plan-sali.png" width="1254" height="1254" loading="lazy"
-             alt="Układ stołów na 20 osób. Po 9 miejsc przy każdym z dwóch bocznych stołów i 2 miejsca przy stole pod oknami.">
-      </a>
-    </figure>
+    <div class="wrap">
+      <div class="venue">
+        <img class="terrace" loading="lazy" src="assets/taras.webp" width="1104" height="736" alt="Akwarela przedstawiająca taras nad wodą">
+        <h2>Miejsce uroczystości</h2>
+        <p>Restauracja Wratislavia<br>ul. Monopolowa 4g<br>51-501 Wrocław</p>
+        <a class="label m-link" href="https://maps.app.goo.gl/KJonK58PkhErewHv7">Otwórz w Mapach Google</a>
+      </div>
+      <div class="seating">
+        <h3>Układ stołów</h3>
+        <a class="m-zoom" href="assets/plan-sali.png" aria-label="Powiększ plan sali">
+          <img src="assets/plan-sali.webp" width="1024" height="1024" loading="lazy"
+               alt="Układ stołów na 20 osób. Po 9 miejsc przy każdym z dwóch bocznych stołów i 2 miejsca przy stole pod oknami.">
+        </a>
+      </div>
+    </div>
   </section>
   <section id="rsvp">
-    <img class="leaves bottom" src="assets/eucalyptus.png" alt="">
-    <h2>Potwierdzenie obecności</h2>
-    <p>Będzie nam bardzo miło, jeśli potwierdzicie swoją obecność do <strong>5&nbsp;czerwca 2027&nbsp;r.</strong></p>
-    <button id="confirm">Potwierdź obecność</button>
-    <p id="reply" role="status"></p>
-    <p class="signature">Do zobaczenia!</p>
-    <p>Nie możemy się doczekać, żeby świętować z Wami ten dzień!</p>
+    <img class="leaves bottom" src="assets/eucalyptus.webp" srcset="assets/eucalyptus-small.webp 400w, assets/eucalyptus.webp 800w" sizes="(max-width: 560px) 65vw, 37vw" width="800" height="800" alt="" loading="lazy">
+    <div class="wrap">
+      <svg class="sprig" viewBox="0 0 118 48" aria-hidden="true"><use href="#branch"/></svg>
+      <h2>Potwierdzenie obecności</h2>
+      <p>Będzie nam bardzo miło, jeśli potwierdzicie swoją obecność do <strong>5&nbsp;czerwca 2027&nbsp;r.</strong></p>
+      <button class="confirm btn btn--primary" type="button" aria-describedby="reply">Potwierdź obecność</button>
+      <p id="reply" role="status"></p>
+      <p class="signature">Do zobaczenia!</p>
+      <p>Nie możemy się doczekać, żeby świętować z&nbsp;Wami ten dzień.</p>
+    </div>
   </section>
 </main>
 </body>
